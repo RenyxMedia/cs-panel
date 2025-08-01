@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Civil State RP Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background: #0f1b2a;
+    color: white;
+    margin: 0;
+  }
+  header {
+    background: #1f2d3d;
+    padding: 1em;
+    text-align: center;
+    font-size: 2em;
+    color: #3ba1ff;
+    border-bottom: 2px solid #3ba1ff;
+  }
+  nav {
+    display: flex;
+    justify-content: space-around;
+    background: #16232f;
+    padding: 0.5em 0;
+  }
+  nav a {
+    color: #3ba1ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  main {
+    padding: 1em 2em;
+  }
+  section {
+    margin-bottom: 2em;
+    background: #1b2c3c;
+    border-radius: 8px;
+    padding: 1em;
+    box-shadow: 0 0 10px #0008;
+  }
+  h2 {
+    border-bottom: 1px solid #3ba1ff;
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+  }
+  label {
+    display: block;
+    margin: 0.5em 0 0.2em;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 0.5em;
+    border-radius: 5px;
+    border: 1px solid #3ba1ff;
+    background: #0f1b2a;
+    color: white;
+    font-size: 1em;
+  }
+  button {
+    margin-top: 0.8em;
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    background: #3ba1ff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+  }
+  button:hover {
+    background: #2b82d4;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul li {
+    padding: 0.2em 0;
+  }
+  .logout {
+    float: right;
+    margin: 0.5em 2em 0 0;
+    cursor: pointer;
+    color: #aaa;
+    font-size: 0.9em;
+  }
+  .logout:hover {
+    color: white;
+  }
+</style>
+</head>
+<body>
+<header>
+  Civil State RP Admin Panel
+  <span class="logout" onclick="logout()">Logout</span>
+</header>
+<nav>
+  <a href="#dashboard" onclick="showSection('dashboard')">Dashboard</a>
+  <a href="#moderation" onclick="showSection('moderation')">Moderation</a>
+  <a href="#logs" onclick="showSection('logs')">Logs</a>
+  <a href="#settings" onclick="showSection('settings')">Settings</a>
+</nav>
+<main>
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <p id="welcomeMsg">Loading...</p>
+    <ul id="userStats">
+      <!-- Dynamic user stats here -->
+    </ul>
+  </section>
+
+  <section id="moderation" style="display:none;">
+    <h2>Moderation Tools</h2>
+    <label for="banUser">Ban User by Discord ID:</label>
+    <input type="text" id="banUser" placeholder="Enter Discord ID" />
+    <button onclick="banUser()">Ban</button>
+
+    <label for="announce">Send Announcement:</label>
+    <textarea id="announce" rows="4" placeholder="Type your message here..."></textarea>
+    <button onclick="sendAnnouncement()">Send</button>
+  </section>
+
+  <section id="logs" style="display:none;">
+    <h2>Login & Announcements Logs</h2>
+    <ul id="logsList"></ul>
+  </section>
+
+  <section id="settings" style="display:none;">
+    <h2>Site Settings</h2>
+    <label for="serverName">Server Name:</label>
+    <input type="text" id="serverName" placeholder="Enter server name" />
+
+    <label for="webhookUrl">Webhook for Logs:</label>
+    <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." />
+
+    <label for="themeColor">Theme Primary Color:</label>
+    <input type="color" id="themeColor" />
+
+    <label for="redirectUri">Discord Redirect URI:</label>
+    <input type="url" id="redirectUri" placeholder="https://yourdomain.com/callback" />
+
+    <button onclick="saveSettings()">Save Settings</button>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
